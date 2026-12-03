@@ -1,3 +1,21 @@
+# vesc — UNICORN Racing fork
+
+Branch **`unicorn`** = upstream [f1tenth/vesc](https://github.com/f1tenth/vesc) `ros2` (153998d, 2023-03-27, the
+Humble fix) plus the changes we run on our cars (BSD-3 license kept). Builds on ROS 2 **Jazzy and Humble** (CI); the
+serial transport (`serial_driver`, `io_context`) comes from apt through rosdep.
+
+| Change | Why |
+|---|---|
+| VESC IMU on its own 100 Hz timer, topic names without overlap; frames `vesc_imu` | a steady IMU rate, no name clash with the car's main IMU |
+| `ackermann_to_vesc` and `vesc_to_odom` apply new gains and offsets at runtime (`ros2 param set`, or a calibration node's apply), by @freshleesh | retune `speed_to_erpm_gain` / servo gain and offset per car without restarting |
+| `vesc_to_odom`: speed sign; launch files take the car's parameters from a `vesc_config` file | per-car values in one file instead of the launch files |
+| macOS build fix | a Mac mini ran the car in 2026-06 |
+
+History: the team's commits from `sensor/vesc` of
+[HMCL-UNIST/unicorn-racing-stack](https://github.com/HMCL-UNIST/unicorn-racing-stack), re-applied on the upstream commit.
+
+---
+
 # Veddar VESC Interface
 
 ![ROS2 CI Workflow](https://github.com/f1tenth/vesc/workflows/ROS2%20CI%20Workflow/badge.svg)
